@@ -1,0 +1,4 @@
+model,n_compounds,n_chemical_series,group_folds,oof_rmse,oof_r2
+Training Mean Baseline,180,12,6,1.1598,-0.0497
+Group-CV Ridge (alpha = 0),180,12,6,0.8274,0.4658
+Group-CV Lasso (alpha = 1),180,12,6,0.7355,0.5778
