@@ -8,7 +8,6 @@ X_mat <- as.matrix(sar_df %>% select(-compound_id, -chem_series, -pic50))
 X_sc <- scale(X_mat)
 X_sc[is.na(X_sc)] <- 0
 
-# Mean Euclidean distance from each compound to all other compounds in standardized descriptor space
 dist_mat <- as.matrix(dist(X_sc, method = "euclidean"))
 diag(dist_mat) <- NA_real_
 mean_nn_dist <- rowMeans(dist_mat, na.rm = TRUE)

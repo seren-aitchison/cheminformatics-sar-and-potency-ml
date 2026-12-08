@@ -4,21 +4,17 @@ library(glmnet)
 dir.create("results", showWarnings = FALSE)
 set.seed(42)
 
-# Simulate a medicinal chemistry SAR panel across 12 chemical series (180 compounds)
 n_series <- 12L
 compounds_per_series <- 15L
 n_cmpd <- n_series * compounds_per_series
 n_desc <- 45L
 
 series_ids <- rep(sprintf("SERIES_%02d", seq_len(n_series)), each = compounds_per_series)
-
-# Series-level baseline shift + compound-level physicochemical/topological descriptors
 series_shift <- setNames(rnorm(n_series, mean = 0, sd = 0.65), sprintf("SERIES_%02d", seq_len(n_series)))
 
 X_desc <- matrix(rnorm(n_cmpd * n_desc, mean = 0, sd = 1), nrow = n_cmpd, ncol = n_desc)
 colnames(X_desc) <- sprintf("DESC_%02d", seq_len(n_desc))
 
-# Key medicinal chemistry descriptors: clogP, TPSA_scaled, MW_scaled, HBD, HBA
 medchem_df <- tibble(
   compound_id = sprintf("CMPD_%03d", seq_len(n_cmpd)),
   chem_series = series_ids,
@@ -29,7 +25,6 @@ medchem_df <- tibble(
   hba_count   = rpois(n_cmpd, lambda = 4.0)
 )
 
-# True pIC50 potency depends on series shift + sparse descriptor/physicochemical signal
 true_pic50 <- 6.4 +
   series_shift[series_ids] +
   0.42 * (medchem_df$clogP - 2.8) -
@@ -44,7 +39,6 @@ sar_dataset <- medchem_df %>%
 
 write_csv(sar_dataset, "results/sar_compound_panel.csv")
 
-# Group-aware 6-fold CV (each fold holds out 2 full chemical series)
 X_mat <- as.matrix(sar_dataset %>% select(-compound_id, -chem_series, -pic50))
 y_vec <- sar_dataset$pic50
 groups_vec <- sar_dataset$chem_series
