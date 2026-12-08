@@ -1,0 +1,5 @@
+split_strategy,model,oof_rmse,oof_r2
+Group CV (Held-Out Series),Ridge (alpha = 0),0.8337,0.4576
+Group CV (Held-Out Series),Lasso (alpha = 1),0.7531,0.5574
+Random CV (Mixed Series),Ridge (alpha = 0),0.8311,0.4609
+Random CV (Mixed Series),Lasso (alpha = 1),0.7207,0.5946

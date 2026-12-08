@@ -1,0 +1,4 @@
+model,active_prevalence,accuracy,precision,recall,f1_score
+Majority Class Baseline,0.55,0.55,0.55,1,0.71
+Group-CV Ridge Classifier,0.55,0.711,0.708,0.808,0.755
+Group-CV Lasso Classifier,0.55,0.772,0.774,0.828,0.8
