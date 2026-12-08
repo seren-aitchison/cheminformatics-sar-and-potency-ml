@@ -1,11 +1,8 @@
 pipeline_scripts <- c(
   "scripts/01_group_cv_sar_potency.R",
   "scripts/02_applicability_domain_qc.R",
-  "scripts/03_series_sar_profiling.R",
-  "scripts/04_group_vs_random_cv_leakage.R",
-  "scripts/05_bootstrap_descriptor_stability.R",
-  "scripts/06_intra_series_activity_cliffs.R",
-  "scripts/07_active_hit_classification_cv.R"
+  "scripts/03_group_vs_random_cv_leakage.R",
+  "scripts/04_intra_series_activity_cliffs.R"
 )
 
 for (scr in pipeline_scripts) {
