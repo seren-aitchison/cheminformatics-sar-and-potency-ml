@@ -1,5 +1,7 @@
 # Cheminformatics SAR & Potency Modeling in R
 
+[![Reproduce pipeline](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/actions/workflows/reproduce.yml/badge.svg)](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/actions/workflows/reproduce.yml)
+
 Reproducible R pipeline for structure–activity relationship (`SAR`) potency (`pIC50`) modeling, **chemical-series group cross-validation**, **applicability domain (`AD`) distance auditing**, **series-level physicochemical profiling**, **group-CV vs. random-CV leakage comparison**, **bootstrap descriptor selection stability**, **intra-series activity cliff screening**, and **group-CV active-hit classification**.
 
 ## Scientific Focus & Key Takeaways

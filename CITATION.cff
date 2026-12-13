@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "cheminformatics-sar-and-potency-ml"
+authors:
+  - given-names: "Seren"
+    family-names: "Aitchison"
+repository-code: "https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml"
+license: MIT
